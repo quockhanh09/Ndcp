@@ -6,6 +6,8 @@ import PerformancePage from './pages/PerformancePage'
 import CopyPage from './pages/CopyPage'
 import { cities, getWardsByCity, getActiveRegion } from './data/vietnamLocations'
 
+const IS_COMING_SOON = true
+
 function DocumentIcon() {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -198,6 +200,27 @@ function calculateTierQuantity(area, min, max) {
 }
 
 function App() {
+  if (IS_COMING_SOON) {
+    return (
+      <main
+        style={{
+          minHeight: '100vh',
+          display: 'grid',
+          placeItems: 'center',
+          
+          color: '#ffffff',
+          fontFamily: 'system-ui, -apple-system, sans-serif',
+          fontSize: 'clamp(1.75rem, 4vw, 3rem)',
+          fontWeight: 600,
+          letterSpacing: '0.08em',
+          textTransform: 'uppercase',
+        }}
+      >
+        Coming soon
+      </main>
+    )
+  }
+
   const [activeView, setActiveView] = useState('performance')
   const [selectedType, setSelectedType] = useState(businessTypes[0].id)
 
